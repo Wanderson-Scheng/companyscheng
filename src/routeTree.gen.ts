@@ -18,6 +18,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SchengRouteImport } from './routes/scheng'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ImperioPrivacyRouteImport } from './routes/imperio.privacy'
 import { Route as SchengIndexRouteImport } from './routes/scheng.index'
 import { Route as SchengContactoRouteImport } from './routes/scheng.contacto'
 import { Route as SchengGrupoRouteImport } from './routes/scheng.grupo'
@@ -71,6 +72,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImperioPrivacyRoute = ImperioPrivacyRouteImport.update({
+  id: '/imperio/privacy',
+  path: '/imperio/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SchengIndexRoute = SchengIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/scheng': typeof SchengRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/imperio/privacy': typeof ImperioPrivacyRoute
   '/scheng/contacto': typeof SchengContactoRoute
   '/scheng/grupo': typeof SchengGrupoRoute
   '/scheng/valores': typeof SchengValoresRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/imperio/privacy': typeof ImperioPrivacyRoute
   '/scheng/contacto': typeof SchengContactoRoute
   '/scheng/grupo': typeof SchengGrupoRoute
   '/scheng/valores': typeof SchengValoresRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/scheng': typeof SchengRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/imperio/privacy': typeof ImperioPrivacyRoute
   '/scheng/contacto': typeof SchengContactoRoute
   '/scheng/grupo': typeof SchengGrupoRoute
   '/scheng/valores': typeof SchengValoresRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/scheng'
     | '/sitemap.xml'
     | '/terms'
+    | '/imperio/privacy'
     | '/scheng/contacto'
     | '/scheng/grupo'
     | '/scheng/valores'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/imperio/privacy'
     | '/scheng/contacto'
     | '/scheng/grupo'
     | '/scheng/valores'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/scheng'
     | '/sitemap.xml'
     | '/terms'
+    | '/imperio/privacy'
     | '/scheng/contacto'
     | '/scheng/grupo'
     | '/scheng/valores'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   SchengRoute: typeof SchengRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ImperioPrivacyRoute: typeof ImperioPrivacyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -292,6 +305,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imperio/privacy': {
+      id: '/imperio/privacy'
+      path: '/imperio/privacy'
+      fullPath: '/imperio/privacy'
+      preLoaderRoute: typeof ImperioPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scheng/': {
@@ -379,6 +399,7 @@ const rootRouteChildren: RootRouteChildren = {
   SchengRoute: SchengRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ImperioPrivacyRoute: ImperioPrivacyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
