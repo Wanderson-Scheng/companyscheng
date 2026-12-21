@@ -72,6 +72,8 @@
   document.getElementById('btn-en').addEventListener('click',function(){setLang('en',true)});
   document.getElementById('btn-theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
   document.getElementById('btn-theme').setAttribute('aria-pressed',root.getAttribute('data-theme')==='dark');
+  /* sem escolha guardada: acompanha a mudança de modo do aparelho enquanto a página está aberta */
+  if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');var onChange=function(){var saved=null;try{saved=localStorage.getItem('sos-theme')}catch(e){}if(!saved){var h=new Date().getHours();root.setAttribute('data-theme',(mq.matches||h>=20||h<7)?'dark':'light');document.getElementById('btn-theme').setAttribute('aria-pressed',root.getAttribute('data-theme')==='dark')}};if(mq.addEventListener)mq.addEventListener('change',onChange)}
   window.addEventListener('hashchange',route);
   var saved=null;try{saved=localStorage.getItem('sos-lang')}catch(e){}
   if(saved==='en')setLang('en',false);
