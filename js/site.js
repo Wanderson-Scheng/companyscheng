@@ -4,7 +4,7 @@
   var texts=document.querySelectorAll('[data-en]');
   texts.forEach(function(n){n.setAttribute('data-pt',n.innerHTML)});
   var alts=document.querySelectorAll('[data-alt-en]');
-  alts.forEach(function(n){n.setAttribute('data-alt-pt',n.getAttribute('alt'))});
+  alts.forEach(function(n){n.setAttribute('data-alt-pt',n.getAttribute(n.tagName==='VIDEO'?'aria-label':'alt'))});
   var pages=document.querySelectorAll('.page');
   var tabs=document.querySelectorAll('.tabs a');
   var art=document.getElementById('art');
@@ -56,7 +56,7 @@
   function setLang(l,save){
     lang=l;
     texts.forEach(function(n){n.innerHTML=n.getAttribute(l==='en'?'data-en':'data-pt')});
-    alts.forEach(function(n){n.setAttribute('alt',n.getAttribute(l==='en'?'data-alt-en':'data-alt-pt'))});
+    alts.forEach(function(n){n.setAttribute(n.tagName==='VIDEO'?'aria-label':'alt',n.getAttribute(l==='en'?'data-alt-en':'data-alt-pt'))});
     root.lang=l==='en'?'en':'pt-PT';
     document.getElementById('btn-pt').setAttribute('aria-pressed',l==='pt');
     document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
@@ -75,6 +75,15 @@
   window.addEventListener('hashchange',route);
   var saved=null;try{saved=localStorage.getItem('sos-lang')}catch(e){}
   if(saved==='en')setLang('en',false);
+  /* vídeos: começam sozinhos quando aparecem no ecrã e param quando saem */
+  var clips=document.querySelectorAll('video.clip');
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting&&e.intersectionRatio>=.45){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}
+    })},{threshold:[0,.45]});
+    clips.forEach(function(v){io.observe(v)});
+  }
   document.addEventListener('intro-done',function(){if(current)play(current)});
   route();
 })();

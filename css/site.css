@@ -207,3 +207,6 @@ footer .wrap.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:ce
 .side-art.swap{opacity:0!important;transition:opacity .2s ease}
 .tabs a{transition:color .25s,border-color .35s var(--ease)}
 .has-intro .page.play *{animation-play-state:paused}
+
+/* vídeos da home: mesmo formato das fotos, começam sozinhos ao aparecer */
+.gallery video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);background:var(--pic)}
