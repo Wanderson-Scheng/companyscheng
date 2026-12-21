@@ -87,5 +87,11 @@
       "destination": "/",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/:page(empresa|estudio|trabalhos|sobre|contacto|company|studio|work|about|contact)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -9,4 +9,5 @@
     t=(sysDark||h>=20||h<7)?'dark':'light';
   }
   d.setAttribute('data-theme',t);
+  if(t==='dark'){var i=document.getElementById('tab-icon');if(i)i.href='/img/tab-dark.png'}
 })();
