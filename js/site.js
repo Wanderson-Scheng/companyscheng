@@ -101,6 +101,9 @@
     /* nos botões do início: a pílula desliza primeiro até ao botão tocado, depois muda de página */
     var go=a.closest('.go.ready');
     if(go&&!a.classList.contains('on-pill')&&!reduce){a.dispatchEvent(new Event('mouseenter'));setTimeout(function(){a.click()},380);return}
+    /* a linha da aba começa a crescer logo no clique, durante a transição */
+    var pg=a.getAttribute('data-page');
+    tabs.forEach(function(t){if(t.getAttribute('data-page')===pg){t.setAttribute('aria-current','page')}else{t.removeAttribute('aria-current')}});
     var to=pathFor(a.getAttribute('data-page'),lang);
     if(location.pathname!==to)history.pushState(null,'',to);
     if(canon)canon.href='https://www.companyscheng.com'+to;
