@@ -66,6 +66,7 @@
     art.style.setProperty('--art-pos-m',target.getAttribute('data-pos-m'));
     paint();
     window.scrollTo(0,0);
+    window.dispatchEvent(new Event('resize'));
   }
   function setLang(l,save){
     lang=l;
@@ -97,6 +98,9 @@
     var a=e.target.closest&&e.target.closest('a[data-page]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
     e.preventDefault();
+    /* nos botões do início: a pílula desliza primeiro até ao botão tocado, depois muda de página */
+    var go=a.closest('.go.ready');
+    if(go&&!a.classList.contains('on-pill')&&!reduce){a.dispatchEvent(new Event('mouseenter'));setTimeout(function(){a.click()},380);return}
     var to=pathFor(a.getAttribute('data-page'),lang);
     if(location.pathname!==to)history.pushState(null,'',to);
     if(canon)canon.href='https://www.companyscheng.com'+to;
@@ -121,6 +125,27 @@
     clips.forEach(function(v){io.observe(v)});
     document.addEventListener('visibilitychange',function(){if(document.hidden)clips.forEach(function(v){v.pause()})});
   }
+  /* pílula: segue o rato ou o foco entre os botões e volta ao principal */
+  document.querySelectorAll('.go').forEach(function(go){
+    var pill=go.querySelector('.pill');if(!pill)return;
+    var items=go.querySelectorAll('a'),home=go.querySelector('.btn');
+    function to(el){
+      if(!el.offsetWidth)return;
+      pill.style.setProperty('--pw',el.offsetWidth+'px');
+      pill.style.setProperty('--px',el.offsetLeft+'px');
+      pill.style.setProperty('--py',(el.offsetTop+(el.offsetHeight-pill.offsetHeight)/2)+'px');
+      items.forEach(function(a){a.classList.toggle('on-pill',a===el)});
+    }
+    go.classList.add('ready');
+    var touched=0;go.addEventListener('touchstart',function(){touched=Date.now()},{passive:true});
+    items.forEach(function(a){a.addEventListener('mouseenter',function(e){if(e.isTrusted&&Date.now()-touched<800)return;to(a)});a.addEventListener('focus',function(){to(a)})});
+    go.addEventListener('mouseleave',function(){to(home)});
+    go.addEventListener('focusout',function(e){if(!go.contains(e.relatedTarget))to(home)});
+    var place=function(){var c=go.querySelector('.on-pill')||home;var t=pill.style.transition;pill.style.transition='none';to(c);void pill.offsetWidth;pill.style.transition=t};
+    window.addEventListener('resize',place);document.addEventListener('intro-done',place);window.addEventListener('load',place);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+    place();
+  });
   document.addEventListener('intro-done',function(){if(current)play(current)});
   route();
 })();
