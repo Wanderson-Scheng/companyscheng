@@ -32,7 +32,7 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;font-size:clamp(16px,.55vw + 9.5px,22px)}
-body{margin:0;color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .25s,color .25s}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
 img{display:block;max-width:100%;height:auto}
@@ -53,8 +53,8 @@ p{text-wrap:pretty}
 :root[data-theme="dark"] .on-dark{display:block}
 
 /* fotografia de fundo, parada, muito suave */
-.side-art{position:fixed;top:0;right:0;bottom:0;width:min(62vw,1500px);z-index:-1;pointer-events:none;background:var(--art) var(--art-pos,50% 40%) / cover no-repeat;filter:grayscale(1);mix-blend-mode:multiply;opacity:.5;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 70%);mask-image:linear-gradient(to right,transparent 0,#000 70%)}
-:root[data-theme="dark"] .side-art{mix-blend-mode:normal;filter:grayscale(1) invert(1) contrast(1.1);opacity:.16}
+.side-art{position:fixed;top:0;right:0;bottom:0;width:min(62vw,1500px);z-index:-1;pointer-events:none;background:var(--art) var(--art-pos,50% 40%) / cover no-repeat;opacity:.42;transform:translateZ(0);will-change:opacity;contain:strict;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 70%);mask-image:linear-gradient(to right,transparent 0,#000 70%)}
+:root[data-theme="dark"] .side-art{filter:invert(1);opacity:.14}
 .art-caption{position:fixed;right:var(--m);bottom:14px;z-index:-1;max-width:36ch;text-align:right;font-size:.75rem;line-height:1.35;color:var(--muted);pointer-events:none;white-space:nowrap}
 @media(max-width:860px){
   .side-art{position:absolute;bottom:auto;height:min(80svh,680px);width:100%;opacity:.32;background-position:var(--art-pos-m,var(--art-pos,50% 40%));-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)}
@@ -201,12 +201,16 @@ footer .wrap.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:ce
 .page.play .sec:nth-of-type(5){animation-delay:.66s}
 .page.play .row,.page.play .work,.page.play .gallery figure{animation:rise .8s var(--ease) both;animation-delay:calc(.45s + var(--i,0) * 70ms)}
 .page.play .top h1{animation-name:riseTitle}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes riseTitle{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes riseTitle{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
 .side-art{transition:opacity .5s ease}
 .side-art.swap{opacity:0!important;transition:opacity .2s ease}
 .tabs a{transition:color .25s,border-color .35s var(--ease)}
 .has-intro .page.play *{animation-play-state:paused}
 
 /* vídeos da home: mesmo formato das fotos, começam sozinhos ao aparecer */
-.gallery video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);background:var(--pic)}
+.gallery video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);background:var(--pic)}
+
+/* vídeos só ocupam a GPU quando visíveis; cartões sem repintura ao entrar */
+.gallery video{transform:translateZ(0)}
+.page.play .row,.page.play .work,.page.play .gallery figure{will-change:auto}

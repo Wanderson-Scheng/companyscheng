@@ -83,6 +83,7 @@
       if(e.isIntersecting&&e.intersectionRatio>=.45){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}
     })},{threshold:[0,.45]});
     clips.forEach(function(v){io.observe(v)});
+    document.addEventListener('visibilitychange',function(){if(document.hidden)clips.forEach(function(v){v.pause()})});
   }
   document.addEventListener('intro-done',function(){if(current)play(current)});
   route();
