@@ -90,8 +90,44 @@
   ],
   "rewrites": [
     {
-      "source": "/:page(empresa|estudio|trabalhos|sobre|contacto|company|studio|work|about|contact)",
-      "destination": "/index.html"
+      "source": "/empresa",
+      "destination": "/"
+    },
+    {
+      "source": "/estudio",
+      "destination": "/"
+    },
+    {
+      "source": "/trabalhos",
+      "destination": "/"
+    },
+    {
+      "source": "/sobre",
+      "destination": "/"
+    },
+    {
+      "source": "/contacto",
+      "destination": "/"
+    },
+    {
+      "source": "/company",
+      "destination": "/"
+    },
+    {
+      "source": "/studio",
+      "destination": "/"
+    },
+    {
+      "source": "/work",
+      "destination": "/"
+    },
+    {
+      "source": "/about",
+      "destination": "/"
+    },
+    {
+      "source": "/contact",
+      "destination": "/"
     }
   ]
 }
