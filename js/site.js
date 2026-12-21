@@ -128,7 +128,7 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       var v=e.target;
       if(v.controls)return;
-      if(e.isIntersecting&&e.intersectionRatio>=.45){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){manual(v)})}else{v.pause()}
+      if(e.isIntersecting&&e.intersectionRatio>=.45){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(err){if(err&&err.name==='NotAllowedError')manual(v)})}else{v.pause()}
     })},{threshold:[0,.45]});
     clips.forEach(function(v){io.observe(v)});
     document.addEventListener('visibilitychange',function(){if(document.hidden)clips.forEach(function(v){v.pause()})});
