@@ -249,3 +249,4 @@ footer .wrap.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:ce
   .go.ready .btn{border:1px solid color-mix(in srgb,var(--link) 45%,transparent)}
   .go .pill{height:3rem}
 }
+.go.ready a.on-pill,.go.ready a.on-pill:hover,.go.ready a.on-pill:focus-visible{color:#fff}
