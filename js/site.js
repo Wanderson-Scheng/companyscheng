@@ -1,0 +1,58 @@
+(function(){
+  var root=document.documentElement;
+  var lang='pt';
+  var texts=document.querySelectorAll('[data-en]');
+  texts.forEach(function(n){n.setAttribute('data-pt',n.innerHTML)});
+  var alts=document.querySelectorAll('[data-alt-en]');
+  alts.forEach(function(n){n.setAttribute('data-alt-pt',n.getAttribute('alt'))});
+  var pages=document.querySelectorAll('.page');
+  var tabs=document.querySelectorAll('.tabs a');
+  var art=document.getElementById('art');
+  var cap=document.getElementById('caption');
+  var current=null;
+
+  function paint(){
+    if(!current)return;
+    document.title=current.getAttribute(lang==='en'?'data-title-en':'data-title');
+    cap.textContent=current.getAttribute(lang==='en'?'data-cap-en':'data-cap')||'';
+  }
+  function route(){
+    var id=(location.hash||'#inicio').slice(1);
+    var target=document.getElementById('p-'+id);
+    if(!target){id='inicio';target=document.getElementById('p-inicio')}
+    current=target;
+    pages.forEach(function(p){p.classList.toggle('on',p===target)});
+    tabs.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}
+    });
+    var ar=target.getAttribute('data-art');
+    art.style.setProperty('--art',ar?'url('+ar+')':'none');
+    art.style.setProperty('--art-pos',target.getAttribute('data-pos'));
+    art.style.setProperty('--art-pos-m',target.getAttribute('data-pos-m'));
+    paint();
+    window.scrollTo(0,0);
+  }
+  function setLang(l,save){
+    lang=l;
+    texts.forEach(function(n){n.innerHTML=n.getAttribute(l==='en'?'data-en':'data-pt')});
+    alts.forEach(function(n){n.setAttribute('alt',n.getAttribute(l==='en'?'data-alt-en':'data-alt-pt'))});
+    root.lang=l==='en'?'en':'pt-PT';
+    document.getElementById('btn-pt').setAttribute('aria-pressed',l==='pt');
+    document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
+    if(save){try{localStorage.setItem('sos-lang',l)}catch(e){}}
+    paint();
+  }
+  function setTheme(t){
+    root.setAttribute('data-theme',t);
+    try{localStorage.setItem('sos-theme',t)}catch(e){}
+    document.getElementById('btn-theme').setAttribute('aria-pressed',t==='dark');
+  }
+  document.getElementById('btn-pt').addEventListener('click',function(){setLang('pt',true)});
+  document.getElementById('btn-en').addEventListener('click',function(){setLang('en',true)});
+  document.getElementById('btn-theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+  document.getElementById('btn-theme').setAttribute('aria-pressed',root.getAttribute('data-theme')==='dark');
+  window.addEventListener('hashchange',route);
+  var saved=null;try{saved=localStorage.getItem('sos-lang')}catch(e){}
+  if(saved==='en')setLang('en',false);
+  route();
+})();
