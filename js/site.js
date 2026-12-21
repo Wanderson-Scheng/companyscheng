@@ -120,10 +120,15 @@
   if(startLang==='en')setLang('en',false);else{syncLinks();if(canon)canon.href='https://www.companyscheng.com'+location.pathname}
   /* vídeos: começam sozinhos quando aparecem no ecrã e param quando saem */
   var clips=document.querySelectorAll('video.clip');
+  /* se o aparelho não deixa tocar sozinho (modo de pouca energia, movimento reduzido),
+     mostra os controlos para a pessoa tocar no play em vez de ficar uma imagem parada */
+  function manual(v){v.controls=true;v.preload='metadata'}
+  if(reduce||!('IntersectionObserver' in window))clips.forEach(manual);
   if(!reduce&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       var v=e.target;
-      if(e.isIntersecting&&e.intersectionRatio>=.45){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}
+      if(v.controls)return;
+      if(e.isIntersecting&&e.intersectionRatio>=.45){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){manual(v)})}else{v.pause()}
     })},{threshold:[0,.45]});
     clips.forEach(function(v){io.observe(v)});
     document.addEventListener('visibilitychange',function(){if(document.hidden)clips.forEach(function(v){v.pause()})});
